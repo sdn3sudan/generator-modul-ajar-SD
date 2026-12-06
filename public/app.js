@@ -136,7 +136,11 @@ async function fetchStaticKemendikdasmen(slug, fase, kelas, label) {
   const matchedBooks = books.filter((b) => {
     const j = (b.judul || '').toLowerCase();
     const hasGrade = new RegExp(`kelas\\s+(${rom}|${kelas})\\b`, 'i').test(b.judul || '');
-    const hasSubj = !cleanKey || j.includes(cleanKey) || (cleanKey.includes('ipas') && j.includes('alam dan sosial'));
+    const hasSubj =
+      !cleanKey ||
+      j.includes(cleanKey) ||
+      (cleanKey.includes('ipas') && j.includes('alam dan sosial')) ||
+      (cleanKey.includes('koding') && j.includes('koding'));
     return hasGrade && hasSubj && !j.includes('buku audio');
   });
 
@@ -296,6 +300,11 @@ function regeneratePlanFromCpAndTp(subjectLabel, subjectSlug, kelas, topic, cpTe
 function renderPrintSheet() {
   const sekolah = $('inSekolah').value;
   const guru = $('inGuru').value;
+  const nipGuru = $('inNipGuru').value;
+  const kepsek = $('inKepsek').value;
+  const nipKepsek = $('inNipKepsek').value;
+  const tempatTanggal = $('inTempatTanggal').value;
+  const showSign = $('inShowSign').checked;
   const kelas = Number($('inKelas').value);
   const semester = $('inSemester').value;
   const semesterLabel = semester === '1' ? '1 (Ganjil)' : '2 (Genap)';
@@ -409,6 +418,27 @@ function renderPrintSheet() {
       <tr><td class="label-col">Asesmen Proses</td><td>${escapeHtml($('inAsesmenProses').value)}</td></tr>
       <tr><td class="label-col">Asesmen Akhir</td><td>${escapeHtml($('inAsesmenAkhir').value)}</td></tr>
     </table>
+    ${showSign ? `
+    <div class="signature-block avoid-break">
+      <table class="signature-table">
+        <tr>
+          <td>
+            Mengetahui,<br/>
+            Kepala Sekolah
+            <div class="signature-space"></div>
+            <div class="signature-name">${escapeHtml(kepsek)}</div>
+            <div>${escapeHtml(nipKepsek)}</div>
+          </td>
+          <td>
+            ${escapeHtml(tempatTanggal)}<br/>
+            Guru Penyusun,
+            <div class="signature-space"></div>
+            <div class="signature-name">${escapeHtml(guru)}</div>
+            <div>${escapeHtml(nipGuru)}</div>
+          </td>
+        </tr>
+      </table>
+    </div>` : ''}
   `;
 }
 
@@ -446,9 +476,10 @@ $('btnResetTopic').addEventListener('click', () => {
 
 $('btnPrint').addEventListener('click', () => window.print());
 
-['inSekolah', 'inGuru', 'inMateriText', 'inJp', 'inPertemuan', 'inLintas', 'inCp', 'inAtp', 'inPedagogis', 'inKemitraan', 'inLingkungan', 'inDigital', 'inAsesmenAwal', 'inAsesmenProses', 'inAsesmenAkhir'].forEach((id) => {
+['inSekolah', 'inGuru', 'inNipGuru', 'inKepsek', 'inNipKepsek', 'inTempatTanggal', 'inMateriText', 'inJp', 'inPertemuan', 'inLintas', 'inCp', 'inAtp', 'inPedagogis', 'inKemitraan', 'inLingkungan', 'inDigital', 'inAsesmenAwal', 'inAsesmenProses', 'inAsesmenAkhir'].forEach((id) => {
   $(id).addEventListener('input', renderPrintSheet);
 });
+$('inShowSign').addEventListener('change', renderPrintSheet);
 
 // Init
 populateSubjectOptions();

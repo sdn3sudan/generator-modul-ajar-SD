@@ -121,7 +121,11 @@ async function handleBukuApi(urlObj, res) {
   const matched = books.filter((b) => {
     const j = (b.judul || '').toLowerCase();
     const hasGrade = new RegExp(`kelas\\s+(${rom}|${kelas})\\b`, 'i').test(b.judul || '');
-    const hasSubj = !cleanKey || j.includes(cleanKey) || (cleanKey.includes('ipas') && j.includes('alam dan sosial'));
+    const hasSubj =
+      !cleanKey ||
+      j.includes(cleanKey) ||
+      (cleanKey.includes('ipas') && j.includes('alam dan sosial')) ||
+      (cleanKey.includes('koding') && j.includes('koding'));
     return hasGrade && hasSubj && !j.includes('buku audio');
   });
 

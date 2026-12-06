@@ -24,8 +24,9 @@ test('Fase mapping kelas 1-6 SD akurat', () => {
   assert.equal(getFaseByKelas(6), 'C');
 });
 
-test('Semua 16 mata pelajaran SD kelas 1-6 menghasilkan materi, CP, ATP, dan langkah pembelajaran valid', async () => {
+test('Semua mata pelajaran SD (termasuk KKA) kelas 1-6 menghasilkan materi, CP, ATP, dan langkah pembelajaran valid', async () => {
   const cache = JSON.parse(await fs.readFile(CACHE_FILE, 'utf8'));
+  assert.ok(SD_SUBJECTS.some((s) => s.slug === 'koding-dan-kecerdasan-artifisial' && s.minKelas === 5));
 
   for (const subj of SD_SUBJECTS) {
     for (let kelas = subj.minKelas; kelas <= 6; kelas++) {
@@ -67,6 +68,7 @@ test('Server HTTP melayani UI dan API Kemendikdasmen', async () => {
     assert.equal(htmlRes.status, 200);
     const html = await htmlRes.text();
     assert.ok(html.includes('Generator Modul Ajar SD'));
+    assert.ok(html.includes('inKepsek') && html.includes('inNipGuru'));
 
     const cpRes = await fetch(`${base}/api/kemendikdasmen/cp?subject=pendidikan-pancasila&fase=c`);
     assert.equal(cpRes.status, 200);
@@ -74,10 +76,20 @@ test('Server HTTP melayani UI dan API Kemendikdasmen', async () => {
     assert.equal(cpJson.fase, 'C');
     assert.ok(cpJson.elements.some((e) => e.content.includes('kronologi sejarah kelahiran Pancasila')));
 
+    const kkaRes = await fetch(`${base}/api/kemendikdasmen/cp?subject=koding-dan-kecerdasan-artifisial&fase=c`);
+    assert.equal(kkaRes.status, 200);
+    const kkaJson = await kkaRes.json();
+    assert.equal(kkaJson.elements.length, 4);
+
     const bukuRes = await fetch(`${base}/api/kemendikdasmen/buku?kelas=6&subject=Pendidikan%20Pancasila`);
     assert.equal(bukuRes.status, 200);
     const bukuJson = await bukuRes.json();
     assert.ok(Array.isArray(bukuJson.books) && bukuJson.books.length > 0);
+
+    const kkaBukuRes = await fetch(`${base}/api/kemendikdasmen/buku?kelas=5&subject=Koding%20dan%20Kecerdasan%20Artifisial`);
+    assert.equal(kkaBukuRes.status, 200);
+    const kkaBukuJson = await kkaBukuRes.json();
+    assert.ok(kkaBukuJson.books.some((b) => b.judul.includes('Koding')));
   } finally {
     await new Promise((resolve) => server.close(resolve));
   }

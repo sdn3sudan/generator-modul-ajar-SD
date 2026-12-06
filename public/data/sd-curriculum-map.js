@@ -42,6 +42,7 @@ export const SD_SUBJECTS = [
   { slug: 'pendidikan-agama-hindu-dan-budi-pekerti', label: 'Pendidikan Agama Hindu dan Budi Pekerti', minKelas: 1 },
   { slug: 'pendidikan-agama-buddha-dan-budi-pekerti', label: 'Pendidikan Agama Buddha dan Budi Pekerti', minKelas: 1 },
   { slug: 'pendidikan-agama-khonghucu-dan-budi-pekerti', label: 'Pendidikan Agama Khonghucu dan Budi Pekerti', minKelas: 1 },
+  { slug: 'koding-dan-kecerdasan-artifisial', label: 'Koding dan Kecerdasan Artifisial (KKA)', minKelas: 5 },
 ];
 
 // Format ringkas: [bab, semester, judul, elemenHint, dpl, jp, pertemuan, atp[], lintas?]
@@ -718,6 +719,44 @@ const RAW_TOPICS = {
       ]],
     ],
   },
+  'koding-dan-kecerdasan-artifisial': {
+    5: [
+      ['Bab 1', 1, 'Berpikir Komputasional: Menemukan Solusi', 'Berpikir Komputasional', [3, 4, 6], 4, 2, [
+        'Memahami permasalahan sederhana dalam kehidupan sehari-hari dan memecahkannya secara sistematis (dekomposisi dan pola).',
+        'Menuliskan instruksi logis dan terstruktur menggunakan kosakata sehari-hari atau simbol algoritma sederhana.',
+      ], 'Matematika (urutan logika dan pola bilangan), Bahasa Indonesia (menyusun teks petunjuk langkah secara runtut).'],
+      ['Bab 2', 1, 'Mengenal Teknologi Digital: Canggih, Seru, tetapi Harus Bijak!', 'Literasi Digital', [2, 3, 6, 8], 4, 2, [
+        'Memahami konsep dasar teknologi digital, perangkat keras, dan perangkat lunak komputer tingkat pradasar.',
+        'Menerapkan pengamanan informasi pribadi dalam komunikasi daring serta memproduksi konten teks dan gambar secara aman.',
+      ], 'Pendidikan Pancasila (etika warga digital dan tanggung jawab), Seni Rupa (desain konten visual digital sederhana).'],
+      ['Bab 3', 2, 'Kecerdasan Artifisial: Teman Baru di Dunia Digital', 'Literasi dan Etika Kecerdasan Artifisial', [1, 3, 8], 4, 2, [
+        'Memahami konsep Kecerdasan Artifisial (KA) sederhana serta manfaat dan dampaknya dalam kehidupan sehari-hari.',
+        'Membedakan penginderaan manusia dengan komputer serta membedakan mesin cerdas dan mesin non-cerdas.',
+      ], 'IPAS (alat indra manusia vs sensor mesin), Bahasa Indonesia (mendiskusikan contoh mesin cerdas di sekitar).'],
+      ['Bab 4', 2, 'Belajar Bersama Kecerdasan Artifisial: Si Cerdas yang Terus Belajar', 'Pemanfaatan dan Pengembangan Kecerdasan Artifisial', [1, 3, 4, 5], 4, 2, [
+        'Menyimulasikan secara sederhana cara kerja KA dalam mengenali pola dari sekumpulan data contoh.',
+        'Memanfaatkan KA secara etis, berempati, dan bertanggung jawab untuk membantu penyelesaian masalah belajar.',
+      ], 'Matematika (klasifikasi data dan pola), Pendidikan Pancasila (etika penggunaan teknologi agar tidak merugikan orang lain).'],
+    ],
+    6: [
+      ['Bab 1', 1, 'Berpikir Komputasional dan Diagram Alur (Flowchart)', 'Berpikir Komputasional', [3, 4, 5], 4, 2, [
+        'Menerapkan dekomposisi, pengenalan pola, abstraksi, dan algoritma untuk menyelesaikan masalah kompleks secara sistematis.',
+        'Menyusun langkah penyelesaian masalah ke dalam diagram alur (flowchart) atau instruksi terstruktur.',
+      ], 'Matematika (logika dan pemetaan langkah), Bahasa Indonesia (menyajikan alur proses secara jelas).'],
+      ['Bab 2', 1, 'Logika Dasar Pemrograman (Koding Blok Visual: Percabangan & Perulangan)', 'Berpikir Komputasional', [3, 4, 5, 6], 6, 3, [
+        'Menyusun rangkaian perintah koding blok visual menggunakan struktur kontrol percabangan (jika-maka) dan perulangan.',
+        'Membuat proyek animasi atau permainan edukatif sederhana serta melakukan perbaikan kesalahan (debugging).',
+      ], 'Matematika (koordinat, hitungan perulangan), Seni Rupa (perancangan karakter dan latar animasi).'],
+      ['Bab 3', 2, 'Cara Kerja Kecerdasan Artifisial dan Pengenalan Pola Data', 'Pemanfaatan dan Pengembangan Kecerdasan Artifisial', [3, 4, 5], 4, 2, [
+        'Menyimulasikan proses pelatihan data (klasifikasi gambar/teks sederhana) pada sistem Kecerdasan Artifisial.',
+        'Mengevaluasi ketepatan hasil kerja KA serta memanfaatkan KA untuk meningkatkan efisiensi belajar.',
+      ], 'IPAS (observasi dan klasifikasi objek), Matematika (pengolahan data dan peluang ketepatan).'],
+      ['Bab 4', 2, 'Etika, Keamanan Data, dan Literasi Digital Penggunaan KA', 'Literasi dan Etika Kecerdasan Artifisial', [1, 2, 3, 8], 4, 2, [
+        'Menerapkan prinsip etika KA yang berpusat pada kesejahteraan manusia, kejujuran akademik, dan empati.',
+        'Melindungi data pribadi dan memverifikasi kebenaran informasi yang dihasilkan perangkat digital/KA.',
+      ], 'Pendidikan Pancasila (tanggung jawab sosial dan etika digital), Bahasa Indonesia (literasi kritis membedakan fakta dan hoaks).'],
+    ],
+  },
 };
 
 export function getTopicsForSubjectAndClass(subjectSlug, kelas, cpElements = []) {
@@ -775,6 +814,7 @@ function defaultCrossDisciplinary(subjectSlug, topicJudul) {
     'ilmu-pengetahuan-alam-dan-sosial-ipas': `Matematika (mengolah data hasil pengamatan dan pengukuran), Bahasa Indonesia (menyusun laporan pengamatan ilmiah tentang ${topicJudul}).`,
     'bahasa-inggris': `Bahasa Indonesia (perbandingan kosakata dan struktur kalimat sopan), Seni Budaya (role-play dan media visual bertema ${topicJudul}).`,
     'pendidikan-jasmani-olahraga-dan-kesehatan-pjok': `IPAS (fungsi organ gerak dan kebugaran tubuh), Matematika (menghitung waktu, jarak, dan skor permainan pada materi ${topicJudul}).`,
+    'koding-dan-kecerdasan-artifisial': `Matematika (logika algoritma, pola, dan klasifikasi data), Bahasa Indonesia (menyusun instruksi terstruktur dan literasi kritis pada materi ${topicJudul}).`,
   };
   return map[subjectSlug] || `Bahasa Indonesia (mengomunikasikan gagasan secara lisan dan tertulis), Pendidikan Pancasila (kolaborasi dan tanggung jawab dalam kelompok pada materi ${topicJudul}).`;
 }
@@ -808,6 +848,7 @@ export function buildModulePlan({ subjectSlug, subjectLabel, kelas, semester, to
     'ilmu-pengetahuan-alam-dan-sosial-ipas': 'Inquiry-Based Learning & Project-Based Learning berbasis observasi nyata',
     'bahasa-inggris': 'Communicative Language Teaching (CLT), Total Physical Response (TPR), & Role-Play',
     'pendidikan-jasmani-olahraga-dan-kesehatan-pjok': 'Teaching Games for Understanding (TGfU) dan Demonstrasi Terbimbing',
+    'koding-dan-kecerdasan-artifisial': 'Unplugged Coding, Project-Based Learning (PjBL), & Simulasi Interaktif Berbasis Masalah',
   };
 
   const pedagogis = modelsBySubject[subjectSlug] || 'Pembelajaran Mendalam berbasis Inkuiri, Diskusi Kolaboratif, dan Proyek Kontekstual';

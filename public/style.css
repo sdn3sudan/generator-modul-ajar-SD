@@ -292,6 +292,30 @@ body {
   page-break-inside: avoid;
 }
 
+.signature-block {
+  margin-top: 24px;
+}
+
+.signature-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.signature-table td {
+  width: 50%;
+  vertical-align: top;
+  padding: 4px 12px 4px 0;
+}
+
+.signature-space {
+  height: 58px;
+}
+
+.signature-name {
+  font-weight: 700;
+  text-decoration: underline;
+}
+
 @media (max-width: 1080px) {
   .workspace {
     grid-template-columns: 1fr;

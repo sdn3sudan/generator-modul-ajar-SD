@@ -1,5 +1,5 @@
 {
-  "syncedAt": "2026-12-06T10:58:54.192Z",
+  "syncedAt": "2026-12-06T11:37:05.804Z",
   "subjects": {
     "pendidikan-pancasila": {
       "label": "Pendidikan Pancasila",
@@ -2704,6 +2704,35 @@
           }
         ]
       }
+    },
+    "koding-dan-kecerdasan-artifisial": {
+      "label": "Koding dan Kecerdasan Artifisial (KKA)",
+      "slug": "koding-dan-kecerdasan-artifisial",
+      "phases": {
+        "c": {
+          "generalInfo": "Pada akhir Fase C, murid memiliki kemampuan memahami permasalahan sederhana menggunakan berpikir komputasional, literasi digital, literasi dan etika kecerdasan artifisial, serta pemanfaatan kecerdasan artifisial secara bijak dalam kehidupan sehari-hari.",
+          "elements": [
+            {
+              "name": "Berpikir Komputasional",
+              "content": "Murid mampu memahami permasalahan sederhana dalam kehidupan sehari-hari, menerapkan pemecahan masalah secara sistematis, serta menuliskan instruksi logis dan terstruktur menggunakan sekumpulan kosakata atau simbol."
+            },
+            {
+              "name": "Literasi Digital",
+              "content": "Murid mampu memahami konsep dasar, manfaat, dan dampak teknologi digital, memahami sistem komputer tingkat pradasar, menerapkan pengamanan informasi pribadi dalam komunikasi daring, memanfaatkan internet, serta memproduksi dan mendiseminasi konten digital dalam bentuk teks dan gambar."
+            },
+            {
+              "name": "Literasi dan Etika Kecerdasan Artifisial",
+              "content": "Murid mampu memahami konsep Kecerdasan Artifisial (KA) sederhana, manfaat dan dampaknya pada kehidupan sehari-hari, prinsip bahwa KA dikembangkan untuk kesejahteraan manusia dan tidak merugikan manusia, perbedaan penginderaan manusia dan komputer serta mesin cerdas dan non-cerdas, dan memahami etika dasar penggunaan KA seperti empati dan tidak menyakiti orang lain."
+            },
+            {
+              "name": "Pemanfaatan dan Pengembangan Kecerdasan Artifisial",
+              "content": "Murid mampu menyimulasikan secara sederhana cara kerja KA saat mengenali pola serta belajar memanfaatkan KA untuk penyelesaian masalah dan peningkatan efisiensi pada kehidupan nyata secara bijak."
+            }
+          ],
+          "pdfList": []
+        }
+      },
+      "sla": null
     }
   },
   "sibiBooks": [

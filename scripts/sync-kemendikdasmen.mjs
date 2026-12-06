@@ -22,7 +22,44 @@ export const SD_SUBJECTS = [
   { slug: 'pendidikan-agama-hindu-dan-budi-pekerti', label: 'Pendidikan Agama Hindu dan Budi Pekerti', classes: [1, 2, 3, 4, 5, 6] },
   { slug: 'pendidikan-agama-buddha-dan-budi-pekerti', label: 'Pendidikan Agama Buddha dan Budi Pekerti', classes: [1, 2, 3, 4, 5, 6] },
   { slug: 'pendidikan-agama-khonghucu-dan-budi-pekerti', label: 'Pendidikan Agama Khonghucu dan Budi Pekerti', classes: [1, 2, 3, 4, 5, 6] },
+  { slug: 'koding-dan-kecerdasan-artifisial', label: 'Koding dan Kecerdasan Artifisial (KKA)', classes: [5, 6] },
 ];
+
+// CP resmi Keputusan Kepala BSKAP No. 046/H/KR/2025 untuk mapel yang belum tersedia di endpoint JSON statis portal guru
+const BSKAP_046_SUPPLEMENTS = {
+  'koding-dan-kecerdasan-artifisial': {
+    label: 'Koding dan Kecerdasan Artifisial (KKA)',
+    phases: {
+      c: {
+        generalInfo:
+          'Pada akhir Fase C, murid memiliki kemampuan memahami permasalahan sederhana menggunakan berpikir komputasional, literasi digital, literasi dan etika kecerdasan artifisial, serta pemanfaatan kecerdasan artifisial secara bijak dalam kehidupan sehari-hari.',
+        elements: [
+          {
+            name: 'Berpikir Komputasional',
+            content:
+              'Murid mampu memahami permasalahan sederhana dalam kehidupan sehari-hari, menerapkan pemecahan masalah secara sistematis, serta menuliskan instruksi logis dan terstruktur menggunakan sekumpulan kosakata atau simbol.',
+          },
+          {
+            name: 'Literasi Digital',
+            content:
+              'Murid mampu memahami konsep dasar, manfaat, dan dampak teknologi digital, memahami sistem komputer tingkat pradasar, menerapkan pengamanan informasi pribadi dalam komunikasi daring, memanfaatkan internet, serta memproduksi dan mendiseminasi konten digital dalam bentuk teks dan gambar.',
+          },
+          {
+            name: 'Literasi dan Etika Kecerdasan Artifisial',
+            content:
+              'Murid mampu memahami konsep Kecerdasan Artifisial (KA) sederhana, manfaat dan dampaknya pada kehidupan sehari-hari, prinsip bahwa KA dikembangkan untuk kesejahteraan manusia dan tidak merugikan manusia, perbedaan penginderaan manusia dan komputer serta mesin cerdas dan non-cerdas, dan memahami etika dasar penggunaan KA seperti empati dan tidak menyakiti orang lain.',
+          },
+          {
+            name: 'Pemanfaatan dan Pengembangan Kecerdasan Artifisial',
+            content:
+              'Murid mampu menyimulasikan secara sederhana cara kerja KA saat mengenali pola serta belajar memanfaatkan KA untuk penyelesaian masalah dan peningkatan efisiensi pada kehidupan nyata secara bijak.',
+          },
+        ],
+        pdfList: [],
+      },
+    },
+  },
+};
 
 async function fetchJson(url) {
   const res = await fetch(url, { signal: AbortSignal.timeout(15000) });
@@ -55,7 +92,12 @@ async function main() {
       }
     }
     cache.subjects[subj.slug] = entry;
-    console.log(`Synced ${subj.slug} (${Object.keys(entry.phases).join(',')})`);
+    if (!Object.keys(entry.phases).length && BSKAP_046_SUPPLEMENTS[subj.slug]) {
+      Object.assign(entry, BSKAP_046_SUPPLEMENTS[subj.slug]);
+      console.log(`Applied BSKAP 046/H/KR/2025 supplement for ${subj.slug}`);
+    } else {
+      console.log(`Synced ${subj.slug} (${Object.keys(entry.phases).join(',')})`);
+    }
   }
 
   try {
