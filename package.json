@@ -1,0 +1,15 @@
+{
+  "name": "modul-ajar-sd-kemendikdasmen",
+  "version": "1.0.0",
+  "description": "Generator Modul Ajar SD (Kelas 1-6) Perencanaan Pembelajaran Mendalam terhubung ke Pusat Data Kemendikdasmen",
+  "type": "module",
+  "scripts": {
+    "start": "node server.mjs",
+    "sync": "node scripts/sync-kemendikdasmen.mjs",
+    "test": "node --test tests/verify.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}
