@@ -441,7 +441,7 @@ function renderPrintSheet() {
           </td>
           <td>
             ${escapeHtml(tempatTanggal)}<br/>
-            Guru Penyusun,
+            Wali Kelas ${escapeHtml(romanKelas)},
             <div class="signature-space"></div>
             <div class="signature-name">${escapeHtml(guru)}</div>
             <div>${escapeHtml(nipGuru)}</div>

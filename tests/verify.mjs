@@ -71,6 +71,9 @@ test('Server HTTP melayani UI dan API Kemendikdasmen', async () => {
     assert.ok(html.includes('inDocTitleSelect') && html.includes('inDocTitleCustom'));
     assert.ok(html.includes('inKepsek') && html.includes('inNipGuru'));
 
+    const appJs = await (await fetch(`${base}/app.js`)).text();
+    assert.ok(appJs.includes('Wali Kelas ${escapeHtml(romanKelas)}'));
+
     const cpRes = await fetch(`${base}/api/kemendikdasmen/cp?subject=pendidikan-pancasila&fase=c`);
     assert.equal(cpRes.status, 200);
     const cpJson = await cpRes.json();
