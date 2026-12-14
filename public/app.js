@@ -297,7 +297,16 @@ function regeneratePlanFromCpAndTp(subjectLabel, subjectSlug, kelas, topic, cpTe
   renderPrintSheet();
 }
 
+function getDocTitle() {
+  const sel = $('inDocTitleSelect').value;
+  if (sel === 'custom') {
+    return $('inDocTitleCustom').value.trim() || 'MODUL AJAR';
+  }
+  return sel;
+}
+
 function renderPrintSheet() {
+  const docTitle = getDocTitle();
   const sekolah = $('inSekolah').value;
   const guru = $('inGuru').value;
   const nipGuru = $('inNipGuru').value;
@@ -316,6 +325,7 @@ function renderPrintSheet() {
   const materi = $('inMateriText').value;
 
   const romanKelas = (KELAS_LABELS[kelas] || '').split(' ')[0];
+  document.title = `${docTitle} - ${pelajaran} Kelas ${romanKelas}`;
   const atpItems = $('inAtp').value
     .split('\n')
     .map((s) => s.replace(/^\d+\.\s*/, '').trim())
@@ -331,8 +341,8 @@ function renderPrintSheet() {
       <tr class="avoid-break">
         <td class="label-col">
           <strong>Pertemuan ${p.pertemuanKe}</strong><br/>
-          <span>(${escapeHtml(p.alokasi)})</span><br/><br/>
-          <small><em>Fokus TP:</em><br/>${escapeHtml(p.fokusTp)}</small>
+          <span>(${escapeHtml(p.alokasi)})</span>
+          <div class="step-tp-note"><em>Fokus TP:</em><br/>${escapeHtml(p.fokusTp)}</div>
         </td>
         <td class="step-block">
           <p><strong>Kegiatan Awal:</strong> ${escapeHtml(p.awal)}</p>
@@ -346,7 +356,7 @@ function renderPrintSheet() {
     .join('');
 
   $('printSheet').innerHTML = `
-    <h1 class="doc-title">PERENCANAAN PEMBELAJARAN MENDALAM</h1>
+    <h1 class="doc-title">${escapeHtml(docTitle)}</h1>
 
     <table class="meta-table">
       <tr><td class="meta-label">Sekolah</td><td class="meta-colon">:</td><td>${escapeHtml(sekolah)}</td></tr>
@@ -476,8 +486,16 @@ $('btnResetTopic').addEventListener('click', () => {
 
 $('btnPrint').addEventListener('click', () => window.print());
 
-['inSekolah', 'inGuru', 'inNipGuru', 'inKepsek', 'inNipKepsek', 'inTempatTanggal', 'inMateriText', 'inJp', 'inPertemuan', 'inLintas', 'inCp', 'inAtp', 'inPedagogis', 'inKemitraan', 'inLingkungan', 'inDigital', 'inAsesmenAwal', 'inAsesmenProses', 'inAsesmenAkhir'].forEach((id) => {
+['inDocTitleCustom', 'inSekolah', 'inGuru', 'inNipGuru', 'inKepsek', 'inNipKepsek', 'inTempatTanggal', 'inMateriText', 'inJp', 'inPertemuan', 'inLintas', 'inCp', 'inAtp', 'inPedagogis', 'inKemitraan', 'inLingkungan', 'inDigital', 'inAsesmenAwal', 'inAsesmenProses', 'inAsesmenAkhir'].forEach((id) => {
   $(id).addEventListener('input', renderPrintSheet);
+});
+$('inDocTitleSelect').addEventListener('change', () => {
+  const isCustom = $('inDocTitleSelect').value === 'custom';
+  $('wrapDocTitleCustom').style.display = isCustom ? 'block' : 'none';
+  if (isCustom && !$('inDocTitleCustom').value.trim()) {
+    $('inDocTitleCustom').focus();
+  }
+  renderPrintSheet();
 });
 $('inShowSign').addEventListener('change', renderPrintSheet);
 

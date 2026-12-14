@@ -229,62 +229,89 @@ body {
 .summary-table,
 .section-table {
   width: 100%;
+  table-layout: fixed;
   border-collapse: collapse;
-  margin-bottom: 4px;
+  margin-bottom: 6px;
 }
 
 .summary-table td {
-  padding: 4px 8px;
-  border-top: 1px solid var(--sheet-border);
-  border-bottom: 1px solid var(--sheet-border);
+  padding: 6px 10px;
+  border: 1px solid var(--sheet-border);
   vertical-align: top;
+  overflow-wrap: break-word;
 }
 .summary-table tr.shaded td {
   background: var(--sheet-shade);
 }
 .summary-table td:first-child {
-  width: 24%;
+  width: 25%;
+  font-weight: 600;
 }
 
 .section-heading {
-  margin: 8px 0 3px;
+  margin: 12px 0 4px;
   font-size: 11pt;
-  font-weight: 400;
+  font-weight: 700;
+  break-after: avoid;
+  page-break-after: avoid;
 }
 
 .section-table td {
   border: 1px solid var(--sheet-border);
-  padding: 5px 8px;
+  padding: 6px 10px;
   vertical-align: top;
+  overflow-wrap: break-word;
 }
 
 .section-table td.label-col {
-  width: 24%;
+  width: 25%;
   background: var(--sheet-shade);
+  font-weight: 600;
+}
+
+.step-tp-note {
+  margin-top: 8px;
+  padding-top: 6px;
+  border-top: 1px dashed #cbd5e1;
+  font-weight: 400;
+  font-size: 9.5pt;
+  line-height: 1.35;
 }
 
 .dpl-print-list {
   margin: 0;
   padding-left: 18px;
   list-style-type: disc;
+  line-height: 1.5;
 }
 .dpl-print-list li {
-  margin-bottom: 1px;
+  margin-bottom: 2px;
 }
 
 .atp-print-list {
   margin: 0;
   padding-left: 18px;
+  line-height: 1.48;
 }
 .atp-print-list li {
-  margin-bottom: 3px;
+  margin-bottom: 4px;
+}
+.atp-print-list li:last-child {
+  margin-bottom: 0;
 }
 
 .step-block p {
-  margin: 0 0 4px;
+  margin: 0 0 5px;
+  line-height: 1.45;
 }
 .step-block p:last-child {
   margin-bottom: 0;
+}
+
+.section-table tr,
+.summary-table tr {
+  break-inside: avoid;
+  page-break-inside: avoid;
 }
 
 .avoid-break {
@@ -298,6 +325,7 @@ body {
 
 .signature-table {
   width: 100%;
+  table-layout: fixed;
   border-collapse: collapse;
 }
 
@@ -305,6 +333,11 @@ body {
   width: 50%;
   vertical-align: top;
   padding: 4px 12px 4px 0;
+}
+
+.signature-table td:last-child {
+  padding-left: 28px;
+  padding-right: 0;
 }
 
 .signature-space {

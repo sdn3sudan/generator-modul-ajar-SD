@@ -24,6 +24,17 @@
     <aside class="editor-panel no-print">
       <section class="card">
         <h2>1. Identitas Satuan Pendidikan</h2>
+        <label>Judul Dokumen / File
+          <select id="inDocTitleSelect">
+            <option value="PERENCANAAN PEMBELAJARAN MENDALAM" selected>Perencanaan Pembelajaran Mendalam</option>
+            <option value="MODUL AJAR">Modul Ajar</option>
+            <option value="RENCANA PELAKSANAAN PEMBELAJARAN">Rencana Pelaksanaan Pembelajaran (RPP)</option>
+            <option value="custom">Isi Manual...</option>
+          </select>
+        </label>
+        <label id="wrapDocTitleCustom" style="display: none;">Judul Dokumen (Manual)
+          <input id="inDocTitleCustom" type="text" placeholder="Contoh: MODUL AJAR DEEP LEARNING" />
+        </label>
         <div class="grid-2">
           <label>Sekolah
             <input id="inSekolah" type="text" value="SD Negeri 1 Nusantara" />

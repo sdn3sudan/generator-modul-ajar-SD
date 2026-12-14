@@ -68,6 +68,7 @@ test('Server HTTP melayani UI dan API Kemendikdasmen', async () => {
     assert.equal(htmlRes.status, 200);
     const html = await htmlRes.text();
     assert.ok(html.includes('Generator Modul Ajar SD'));
+    assert.ok(html.includes('inDocTitleSelect') && html.includes('inDocTitleCustom'));
     assert.ok(html.includes('inKepsek') && html.includes('inNipGuru'));
 
     const cpRes = await fetch(`${base}/api/kemendikdasmen/cp?subject=pendidikan-pancasila&fase=c`);
