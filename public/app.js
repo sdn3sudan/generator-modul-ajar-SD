@@ -6,7 +6,7 @@ import {
   getTopicsForSubjectAndClass,
   matchElementCP,
   buildModulePlan,
-} from './data/sd-curriculum-map.js';
+} from './data/sd-curriculum-map.js?v=20261214b';
 
 const $ = (id) => document.getElementById(id);
 
@@ -297,6 +297,14 @@ function regeneratePlanFromCpAndTp(subjectLabel, subjectSlug, kelas, topic, cpTe
   renderPrintSheet();
 }
 
+function syncDocTitleControl(shouldFocus = false) {
+  const isCustom = $('inDocTitleSelect').value === 'custom';
+  $('wrapDocTitleCustom').classList.toggle('hidden', !isCustom);
+  if (isCustom && shouldFocus && !$('inDocTitleCustom').value.trim()) {
+    $('inDocTitleCustom').focus();
+  }
+}
+
 function getDocTitle() {
   const sel = $('inDocTitleSelect').value;
   if (sel === 'custom') {
@@ -490,15 +498,12 @@ $('btnPrint').addEventListener('click', () => window.print());
   $(id).addEventListener('input', renderPrintSheet);
 });
 $('inDocTitleSelect').addEventListener('change', () => {
-  const isCustom = $('inDocTitleSelect').value === 'custom';
-  $('wrapDocTitleCustom').style.display = isCustom ? 'block' : 'none';
-  if (isCustom && !$('inDocTitleCustom').value.trim()) {
-    $('inDocTitleCustom').focus();
-  }
+  syncDocTitleControl(true);
   renderPrintSheet();
 });
 $('inShowSign').addEventListener('change', renderPrintSheet);
 
 // Init
+syncDocTitleControl(false);
 populateSubjectOptions();
 fetchKemendikdasmenData();

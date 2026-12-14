@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Generator Modul Ajar SD - Pusat Data Kemendikdasmen</title>
-  <link rel="stylesheet" href="./style.css" />
+  <link rel="stylesheet" href="./style.css?v=20261214b" />
 </head>
 <body>
   <header class="topbar no-print">
@@ -32,9 +32,11 @@
             <option value="custom">Isi Manual...</option>
           </select>
         </label>
-        <label id="wrapDocTitleCustom" style="display: none;">Judul Dokumen (Manual)
-          <input id="inDocTitleCustom" type="text" placeholder="Contoh: MODUL AJAR DEEP LEARNING" />
-        </label>
+        <div id="wrapDocTitleCustom" class="manual-title-box hidden">
+          <label for="inDocTitleCustom" style="margin-bottom: 0;">Ketik Judul Dokumen (Manual)
+            <input id="inDocTitleCustom" type="text" placeholder="Ketik judul dokumen di sini, misal: MODUL AJAR DEEP LEARNING" />
+          </label>
+        </div>
         <div class="grid-2">
           <label>Sekolah
             <input id="inSekolah" type="text" value="SD Negeri 1 Nusantara" />
@@ -158,6 +160,6 @@
     </section>
   </main>
 
-  <script type="module" src="./app.js"></script>
+  <script type="module" src="./app.js?v=20261214b"></script>
 </body>
 </html>

@@ -155,7 +155,10 @@ export function createServer() {
 
       const content = await fs.readFile(fullPath);
       const ext = path.extname(fullPath);
-      res.writeHead(200, { 'Content-Type': MIME[ext] || 'application/octet-stream' });
+      res.writeHead(200, {
+        'Content-Type': MIME[ext] || 'application/octet-stream',
+        'Cache-Control': 'no-store, must-revalidate',
+      });
       res.end(content);
     } catch (err) {
       if (err.code === 'ENOENT') {
